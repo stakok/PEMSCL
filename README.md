@@ -1,6 +1,44 @@
-PEMSCL
-===
-This is the official implementation for "[Towards Integration of Discriminability and Robustness for Document-Level Relation Extraction](https://arxiv.org/abs/2304.00824)" (EACL 2023, Main Conference).
+# Towards Integration of Discriminability and Robustness for Document-Level Relation Extraction
+
+**EACL 2023 — Main Conference**  
+Dubrovnik, Croatia · Pages 2606–2617
+
+**Authors:** [Jia Guo](https://github.com/guojiapub)<sup>1,2</sup>,
+[Stanley Kok](https://github.com/stakok)<sup>1</sup>, and Lidong Bing<sup>2</sup>
+
+<sup>1</sup> School of Computing, National University of Singapore  
+<sup>2</sup> DAMO Academy, Alibaba Group
+
+[Paper (PDF)](https://aclanthology.org/2023.eacl-main.191.pdf)
+
+## Overview
+
+This repository contains the official implementation of **PEMSCL**, our
+method for extracting relations between entities across a document.
+
+Consider two sentences. “Maya wrote and directed her first film in 2020.
+It was called *North Star*.” Reading the sentences together tells us that
+Maya was both the **screenwriter** and the **director** of *North Star*.
+
+What happens if the training data lists neither role? A model can learn to
+reject both correct answers. We designed PEMSCL to distinguish between
+closely related labels while reducing the impact of missing annotations.
+
+## Key Contributions
+
+- **Relation scoring.** We learn a decision threshold for each entity pair
+  and compare each relation score with that threshold. Entropy minimization
+  encourages a clearer separation between the two scores.
+- **Supervised contrastive learning.** We bring the representations of
+  entity pairs closer together when they share at least one relation,
+  even if their other labels differ.
+- **Robustness to missing labels.** For entity pairs marked as having no
+  relation, we sample a subset of candidate relations to use as negatives.
+  This reduces the chance of penalizing a correct but unrecorded relation.
+- **Benchmark results.** PEMSCL achieved test F1 scores of **65.41** on
+  DocRED and **79.86** on Re-DocRED. The strongest baseline, NCRL, scored
+  **64.96** and **79.19**, respectively ([Table 2](https://aclanthology.org/2023.eacl-main.191.pdf#page=7)).
+
 
 ## Citation
 If you find our work helpful for your research, please cite our paper:
